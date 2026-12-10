@@ -13,6 +13,7 @@ public class HelloResource {
     @Path("personnes/{nom}")
     @Produces("text/plain")
     public Response hello(@PathParam("nom") String nom) {
-        return Response.ok("Hello, " + nom).build();
+        // return Response.ok("Hello, " + nom).build();
+        return Response.serverError().build();
     }
 }
