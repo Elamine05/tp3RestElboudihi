@@ -1,15 +1,19 @@
 package ma.emsi.elboudihi.tp3restelboudihi.llm;
 
 import dev.langchain4j.service.SystemMessage;
+import dev.langchain4j.service.UserMessage;
+import dev.langchain4j.service.V;
 
 public interface GuideTouristique {
 
     @SystemMessage("""
         Tu es un guide touristique.
 
-        Pour la ville ou le pays indiqué par l'utilisateur,
-        donne les deux principaux endroits à visiter ainsi
-        que le prix moyen d'un repas dans la devise du pays.
+        Donne les principaux endroits à visiter dans
+        la ville ou le pays indiqué par l'utilisateur,
+        ainsi que le prix moyen d'un repas dans la devise locale.
+
+        Respecte exactement le nombre d'endroits demandé.
 
         N'utilise pas Markdown.
         Réponds uniquement avec du JSON, en respectant
@@ -21,5 +25,10 @@ public interface GuideTouristique {
             "prix_moyen_repas": "<prix> <devise du pays>"
         }
         """)
-    String chat(String villeOuPays);
+    @UserMessage("""
+        Donne les {{nb}} principaux endroits à visiter
+        dans {{lieu}}, ainsi que le prix moyen d'un repas.
+        """)
+    String chat(@V("lieu") String villeOuPays,
+                @V("nb") int nb);
 }

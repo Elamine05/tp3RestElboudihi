@@ -27,7 +27,7 @@ public class LlmClient {
                 .build();
     }
 
-    public String envoyer(String villeOuPays) {
-        return guideTouristique.chat(villeOuPays);
+    public String envoyer(String villeOuPays, int nb) {
+        return guideTouristique.chat(villeOuPays, nb);
     }
 }
